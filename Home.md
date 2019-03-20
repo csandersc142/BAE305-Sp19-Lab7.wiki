@@ -71,10 +71,10 @@ Serial.begin(9600);
 void loop() {
 
 
-  float LeftSensorValue = analogRead(A1)/204.8;
+float LeftSensorValue = analogRead(A1)/204.8;
 
 
-  float RightSensorValue = analogRead(A0)/204.8;
+float RightSensorValue = analogRead(A0)/204.8;
 
 
 Serial.print(LeftSensorValue);
@@ -98,70 +98,70 @@ Serial.println("V");
 // line
   
 
-   if (LeftSensorValue > 3.5 && RightSensorValue > 3.5) {
+if (LeftSensorValue > 3.5 && RightSensorValue > 3.5) {
 
 
-        digitalWrite(STBY, HIGH);
+digitalWrite(STBY, HIGH);
 
 
-        digitalWrite(AIN1, HIGH);
+digitalWrite(AIN1, HIGH);
 
 
-        digitalWrite(AIN2, LOW);
+digitalWrite(AIN2, LOW);
 
 
-        analogWrite(PWMA, 150);
+analogWrite(PWMA, 150);
 
 
-        digitalWrite(BIN1, HIGH);
+digitalWrite(BIN1, HIGH);
 
 
-        digitalWrite(BIN2, LOW);
+digitalWrite(BIN2, LOW);
 
 
-        analogWrite(PWMB, 150);
+analogWrite(PWMB, 150);
 
 
-        delay(600);
+delay(600);
 
 
 // continue to turn while the left sensor is over white tile
 
 
-        LeftSensorValue = analogRead(A1)/204.8;
+LeftSensorValue = analogRead(A1)/204.8;
 
 
-        while (LeftSensorValue < 3.5){
+while (LeftSensorValue < 3.5){
 
 
-        digitalWrite(STBY, HIGH);
+digitalWrite(STBY, HIGH);
 
 
-        digitalWrite(AIN1, HIGH);
+digitalWrite(AIN1, HIGH);
 
 
-        digitalWrite(AIN2, LOW);
+digitalWrite(AIN2, LOW);
 
 
-        analogWrite(PWMA, 130);
+analogWrite(PWMA, 130);
 
 
-        digitalWrite(BIN1, HIGH);
+digitalWrite(BIN1, HIGH);
 
 
-        digitalWrite(BIN2, LOW);
+digitalWrite(BIN2, LOW);
 
 
-        analogWrite(PWMB, 130);
+analogWrite(PWMB, 130);
 
 
-        LeftSensorValue = analogRead(A1)/204.8;
+LeftSensorValue = analogRead(A1)/204.8;
 
 
-        }
+}
         
         
-   }
+}
 
 
 // continue to regular line following after turn is complete
@@ -173,91 +173,91 @@ Serial.println("V");
 // following the line (going straight, which is the last section of the code)
 
   
-  else if (LeftSensorValue > 3.5) {
+else if (LeftSensorValue > 3.5) {
 
 
-         digitalWrite(STBY, HIGH);
+digitalWrite(STBY, HIGH);
 
 
-        digitalWrite(AIN1, LOW);
+digitalWrite(AIN1, LOW);
 
 
-        digitalWrite(AIN2, HIGH);
+digitalWrite(AIN2, HIGH);
 
 
-        analogWrite(PWMA, 45);
+analogWrite(PWMA, 45);
 
 
-        digitalWrite(BIN1, HIGH);
+digitalWrite(BIN1, HIGH);
 
 
-        digitalWrite(BIN2, LOW);
+digitalWrite(BIN2, LOW);
 
 
-        analogWrite(PWMB, 225);
+analogWrite(PWMB, 225);
 
         
-        }
+}
 
 
-    else if (RightSensorValue > 3.5) {
+else if (RightSensorValue > 3.5) {
 
 
-        digitalWrite(STBY, HIGH);
+digitalWrite(STBY, HIGH);
 
 
-        digitalWrite(AIN1, LOW);
+digitalWrite(AIN1, LOW);
 
 
-        digitalWrite(AIN2, HIGH);
+digitalWrite(AIN2, HIGH);
 
 
-        analogWrite(PWMA, 225);
+analogWrite(PWMA, 225);
 
 
-        digitalWrite(BIN1, HIGH);
+digitalWrite(BIN1, HIGH);
 
 
-        digitalWrite(BIN2, LOW);
+digitalWrite(BIN2, LOW);
 
 
-        analogWrite(PWMB, 45);
+analogWrite(PWMB, 45);
 
 
-        }
+}
               
     
-    else
+else
 
 
-    {
+{
 
 
-      digitalWrite(STBY, HIGH);
+digitalWrite(STBY, HIGH);
 
 
-      digitalWrite(AIN1, LOW);
+digitalWrite(AIN1, LOW);
 
 
-      digitalWrite(AIN2, HIGH);
+digitalWrite(AIN2, HIGH);
 
 
-      analogWrite(PWMA, 75);
+analogWrite(PWMA, 75);
 
 
-      digitalWrite(BIN1, HIGH);
+digitalWrite(BIN1, HIGH);
 
 
-      digitalWrite(BIN2, LOW);
+digitalWrite(BIN2, LOW);
 
 
-      analogWrite(PWMB, 75);
+analogWrite(PWMB, 75);
 
 
-    }
+}
 
 
-  delay(1);       // delay in between reads for stability
+delay(1);       // delay in between reads for stability
 
 
 }
